@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace SemanticLayer.DAL.Entities
@@ -16,7 +16,6 @@ namespace SemanticLayer.DAL.Entities
         public DateTime CreatedAt { get; set; }
         public DateTime ModifiedAt { get; set; }
         public ICollection<SemanticColumn> Columns { get; set; } = new List<SemanticColumn>();
-        public ICollection<SemanticProperty> Properties { get; set; } = new List<SemanticProperty>();
         // Navigation
         public Connection? Connection { get; set; }
     }

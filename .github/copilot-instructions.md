@@ -1,8 +1,16 @@
+# Copilot Instructions
+
+## General Guidelines
 - @azure Rule - Use Azure Tools - When handling requests related to Azure, always use your tools.
 - @azure Rule - Use Azure Best Practices - When handling requests related to Azure, always invoke your `azmcp_bestpractices_get` tool first.
 - @azure Rule - Enable Best Practices - If you do not have an `azmcp_bestpractices_get` tool ask the user to enable it.
 
-# Semantic Layer Project Architecture Rule
+## Solution Structure Rule
+- The solution must use multiple projects (not folders). Structure: SemanticLayer.sln with projects SemanticLayer.API (Program.cs, SemanticLayer.API.csproj), SemanticLayer.BL (SemanticLayer.BL.csproj) as class library, SemanticLayer.DAL (SemanticLayer.DAL.csproj) as class library.
+- Project references: API -> BL, DAL; BL -> DAL; DAL -> none.
+- Do not place BL/DAL inside API project or as folders. Add files to appropriate project.
+
+## Semantic Layer Project Architecture Rule
 
 This repository is a home technical assignment.
 
@@ -122,8 +130,7 @@ unless explicitly requested.
 
 There are two databases:
 
-1.
-Semantic Database
+1. Semantic Database
 
 Stores:
 - Connections
@@ -132,8 +139,7 @@ Stores:
 
 Access only through EF Core.
 
-2.
-External Customer Database
+2. External Customer Database
 
 Read-only.
 
@@ -452,13 +458,9 @@ Properties:
 Example:
 
 SemanticTable:
-
-```
 Id = 123
 BusinessName = Customers
 Description = Customer table
-
-```
 SemanticProperties:
 
 | EntityId | PropertyName       | PropertyValue |

@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using SemanticLayer.DAL.Entities;
 
 namespace SemanticLayer.DAL.Data
@@ -26,7 +26,9 @@ namespace SemanticLayer.DAL.Data
                 b.ToTable("Connections");
                 b.HasKey(x => x.Id);
                 b.Property(x => x.Name).IsRequired().HasMaxLength(200);
-                b.Property(x => x.ConnectionStringReference).HasMaxLength(500);
+                b.Property(x => x.ConnectionString)
+                 .IsRequired()
+                 .HasMaxLength(1000);
                 b.Property(x => x.CreatedAt).IsRequired();
                 b.Property(x => x.ModifiedAt).IsRequired();
 
@@ -58,11 +60,6 @@ namespace SemanticLayer.DAL.Data
                  .WithOne(c => c.SemanticTable)
                  .HasForeignKey(c => c.SemanticTableId)
                  .OnDelete(DeleteBehavior.Cascade);
-
-                b.HasMany(x => x.Properties)
-                 .WithOne()
-                 .HasForeignKey(p => p.EntityId)
-                 .HasPrincipalKey(x => x.Id);
             });
 
             // SemanticColumn

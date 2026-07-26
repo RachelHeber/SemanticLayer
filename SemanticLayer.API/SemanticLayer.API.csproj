@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	<TargetFramework>net8.0</TargetFramework>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+	</PropertyGroup>
+
+	<ItemGroup>
+	<ProjectReference Include="..\SemanticLayer.BL\SemanticLayer.BL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  <PrivateAssets>all</PrivateAssets>
+	</PackageReference>
+	<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+	<ItemGroup>
+	<Compile Remove="..\SemanticLayer.BL\**\*.cs" />
+	<Compile Remove="..\SemanticLayer.DAL\**\*.cs" />
+	<EmbeddedResource Remove="..\SemanticLayer.BL\**\*" />
+	<EmbeddedResource Remove="..\SemanticLayer.DAL\**\*" />
+	<None Remove="..\SemanticLayer.BL\**\*" />
+	<None Remove="..\SemanticLayer.DAL\**\*" />
+  </ItemGroup>
+
+</Project>

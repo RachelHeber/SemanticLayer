@@ -1,5 +1,4 @@
-using SemanticLayer.BL;
-using SemanticLayer.DAL;
+using SemanticLayer.BL.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,9 +8,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Register business and data access layers
+// Register business and data access layers via business layer extension
+// BusinessExtensions will register required BL services and call into DAL registration
 builder.Services.AddBusinessLayer(builder.Configuration);
-builder.Services.AddDataAccessLayer(builder.Configuration);
 
 var app = builder.Build();
 

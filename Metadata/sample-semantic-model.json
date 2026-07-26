@@ -1,0 +1,38 @@
+{
+  "SemanticTables": [
+    {
+      "Schema": "dbo",
+      "TableName": "Customers",
+      "BusinessName": "Customers (Business)",
+      "Description": "Customer master data",
+      "Category": "Master",
+      "Columns": [
+        { "ColumnName": "Id", "BusinessName": "CustomerId", "Description": "Primary key", "DataTypeHint": "int" },
+        { "ColumnName": "FirstName", "BusinessName": "First Name", "Description": "Given name", "DataTypeHint": "nvarchar(100)" },
+        { "ColumnName": "LastName", "BusinessName": "Last Name", "Description": "Family name", "DataTypeHint": "nvarchar(100)" },
+        { "ColumnName": "Email", "BusinessName": "Email Address", "Description": "Contact email", "DataTypeHint": "nvarchar(256)" }
+      ],
+      "Properties": [
+        { "PropertyName": "FullName", "PropertyValue": null, "Description": "Concatenation of first and last name (virtual)" },
+        { "PropertyName": "CustomerAge", "PropertyValue": null, "Description": "Age derived from BirthDate (virtual)" },
+        { "PropertyName": "DisplayName", "PropertyValue": null, "Description": "Preferred display name (virtual)" }
+      ]
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "Orders",
+      "BusinessName": "Orders",
+      "Description": "Customer orders",
+      "Category": "Transactions",
+      "Columns": [
+        { "ColumnName": "Id", "BusinessName": "OrderId", "Description": "Primary key", "DataTypeHint": "int" },
+        { "ColumnName": "CustomerId", "BusinessName": "CustomerId", "Description": "FK to Customers", "DataTypeHint": "int" },
+        { "ColumnName": "OrderDate", "BusinessName": "Order Date", "Description": "When order placed", "DataTypeHint": "datetime2" },
+        { "ColumnName": "Amount", "BusinessName": "Total Amount", "Description": "Order total", "DataTypeHint": "decimal(18,2)" }
+      ],
+      "Properties": [
+        { "PropertyName": "DisplayAmount", "PropertyValue": null, "Description": "Formatted amount for display (virtual)" }
+      ]
+    }
+  ]
+}
